@@ -2,7 +2,6 @@
 docker run -d -e MYSQL_ROOT_PASSWORD=密码 --name mysql8 --restart always -v /dockerdata/mysql8/data8.0:/var/lib/mysql -p 3306:3306 mysql:8.0 --character-set-server=utf8 --collation-server=utf8_general_ci
 
 进入容器中
-***
 
 docker exec -it mysql8 mysql -uroot -p密码
 ALTER USER 'root'@'%' IDENTIFIED WITH mysql_native_password BY '密码';
