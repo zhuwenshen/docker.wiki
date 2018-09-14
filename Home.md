@@ -7,4 +7,6 @@ docker exec -it mysql8 mysql -uroot -p密码
 
 ALTER USER 'root'@'%' IDENTIFIED WITH mysql_native_password BY '密码';
 
+# myspringboot
+docker run -t --name testdate --restart always -p 80:8080 -v /dockerdata/testdate/jar:/jar registry.cn-hangzhou.aliyuncs.com/zhuwenshen/myspringboot:1.1
 
