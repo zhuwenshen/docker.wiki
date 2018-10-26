@@ -9,4 +9,5 @@ ALTER USER 'root'@'%' IDENTIFIED WITH mysql_native_password BY '密码';
 
 # 2. myspringboot
 docker run -t --name testdate --restart always -p 80:8080 -v /dockerdata/testdate/jar:/jar registry.cn-hangzhou.aliyuncs.com/zhuwenshen/myspringboot:1.1
-
+# 3. oracle
+docker run -d -e WEB_CONSOLE=false -e -e PASS=123456789 -p 1521:1521 -v /my/oracle/data:/u01/app/oracle sath89/oracle-11g
