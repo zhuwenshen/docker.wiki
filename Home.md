@@ -1,7 +1,9 @@
 # 0.修改时区
 1. -e TZ="Asia/Shanghai"
 2.docker cp /etc/localtime [容器ID或者NAME]:/etc/localtime
-3.-v /etc/localtime:/etc/localtime:ro 
+3.-v /etc/localtime:/etc/localtime:ro
+
+4. --privileged=true 获取root权限
 
  
 # 1. 安装mysql
@@ -22,5 +24,5 @@ docker run -d --name myoracle -e WEB_CONSOLE=false -e PASS=123456789 -p 1521:152
 docker logs -f myoracle 
 
 # 4.maven私服
-docker run --rm -d --privileged=true -p 7999:8081 --name mynexus -v /dockerdata/mynexus/nexus-data:/var/nexus-data sonatype/nexus3
+docker run --rm -d --privileged=true -e TZ="Asia/Shanghai" -p 7999:8081 --name mynexus -v /dockerdata/mynexus/nexus-data:/var/nexus-data sonatype/nexus3
 
