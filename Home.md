@@ -21,3 +21,6 @@ docker run -d --name myoracle -e WEB_CONSOLE=false -e PASS=123456789 -p 1521:152
 查看安装日志
 docker logs -f myoracle 
 
+# 4.maven私服
+docker run --rm -d --privileged=true -p 7999:8081 --name mynexus -v /dockerdata/mynexus/nexus-data:/var/nexus-data sonatype/nexus3
+
