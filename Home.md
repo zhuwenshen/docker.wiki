@@ -25,4 +25,5 @@ docker logs -f myoracle
 
 # 4.maven私服
 docker run --rm -d --privileged=true -e TZ="Asia/Shanghai" -p 7999:8081 --name mynexus -v /dockerdata/mynexus/nexus-data:/var/nexus-data sonatype/nexus3
+访问地址 http://ip:7999/  初始账号密码为admin/admin123
 
