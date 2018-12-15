@@ -4,7 +4,9 @@ docker run --rm --name gitlab -d -v /dockerdata/gitlab/config:/etc/gitlab -v /do
 gitlab默认安装好的账户名是:root,密码是可以重置的
 
 # 2.jenkins
-docker run -d --name myjenkins -e TZ="Asia/Shanghai" -p 8080:8080 -p 50000:50000 -v /dockerdata/myjenkins/jenkins_home:/var/jenkins_home jenkins
+chown -R 1000:1000 /dockerdata/myjenkins/jenkins_home
+
+docker run --name myjenkins -e TZ="Asia/Shanghai" -p 8080:8080 -p 50000:50000 -v /dockerdata/myjenkins/jenkins_home:/var/jenkins_home jenkins
 
 更新jenkins版本
 docker cp /dockerdata/jenkins/war/jenkins.war 4cd13f52d1db:/usr/share/jenkins/
