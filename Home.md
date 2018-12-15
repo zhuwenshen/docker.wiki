@@ -3,6 +3,7 @@
 2.docker cp /etc/localtime [容器ID或者NAME]:/etc/localtime
 3.-v /etc/localtime:/etc/localtime:ro
 
+
 4. --privileged=true 获取root权限
 
  
