@@ -1,0 +1,2 @@
+# 1. 搭建gitlab
+docker run --rm --name gitlab -d -v /dockerdata/gitlab/config:/etc/gitlab -v /dockerdata/gitlab/repo:/var/opt/gitlab  -v /dockerdata/gitlab/log:/var/log/gitlab  -p 23:22 -p  7998:80 -p 8443:433  gitlab/gitlab-ce:latest
