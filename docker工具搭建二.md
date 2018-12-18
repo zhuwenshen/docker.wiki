@@ -10,3 +10,6 @@ docker run --name myjenkins -e TZ="Asia/Shanghai" -p 8080:8080 -p 50000:50000 -v
 
 更新jenkins版本
 docker cp /dockerdata/jenkins/war/jenkins.war 4cd13f52d1db:/usr/share/jenkins/
+
+# 3.nginx 
+docker run --name mynginx -v /home/dockerdata/mynginx/config/nginx.conf/nginx.conf:/etc/nginx/nginx.conf -p 8082:8082 -p 8083:8083 -d nginx
