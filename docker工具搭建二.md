@@ -13,3 +13,8 @@ docker cp /dockerdata/jenkins/war/jenkins.war 4cd13f52d1db:/usr/share/jenkins/
 
 # 3.nginx 
 docker run --name mynginx -v /home/dockerdata/mynginx/config/nginx.conf/nginx.conf:/etc/nginx/nginx.conf -p 8082:8082 -p 8083:8083 -d nginx
+
+# 4.redis 
+docker run -itd --name myredis -p 6379:6379 -v /dockerdata/myredis/data:/data redis:4.0 redis-server --appendonly yes --requirepass '123456'
+
+密码：123456
