@@ -1,11 +1,18 @@
 ### 1. 进入命令模式
-    docker exec -it py3 sh
+    docker exec -it alpine3 sh
 
 ### 2. 安装bash
-    docker exec -it py3 apk add bash
+    docker exec -it alpine3 apk add bash
 
 ### 3. 设置时区
     1. -e TZ='Asia/Shanghai' (无效)
-    2. RUN apk --no-cache add tzdata  
-    3. docker exec py3 apk add tzdata 
+    2. ENV  TZ='Asia/Shanghai'  
+       RUN apk --no-cache add tzdata \
+            && ln -sf /usr/share/zoneinfo/$TZ /etc/localtime \  
+            && echo $TZ > /etc/timezone
+    3. docker exec -it alpine3 sh  
+       TZ='Asia/Shanghai'  
+       apk --no-cache add tzdata \
+            && ln -sf /usr/share/zoneinfo/$TZ /etc/localtime \  
+            && echo $TZ > /etc/timezone
 
