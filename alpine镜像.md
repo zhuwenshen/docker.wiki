@@ -1,6 +1,8 @@
-### 1. 设置时区
-   - -e TZ='Asia/Shanghai' (不生效)
-   - ENV TZ='Asia/Shanghai'
-   - RUN apk add tzdata && cp /usr/share/zoneinfo/Asia/Shanghai /etc/localtime \\
-     && echo "Asia/Shanghai" > /etc/timezone \\
-     && apk del tzdata
+### 1. 安装bash
+    docker exec -it py3 apk add bash
+
+### 2. 设置时区
+    1. -e TZ='Asia/Shanghai' (无效)
+    2. RUN apk --no-cache add tzdata  
+    3. docker exec py3 apk add tzdata 
+
