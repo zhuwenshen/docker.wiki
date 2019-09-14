@@ -12,7 +12,7 @@
             && echo $TZ > /etc/timezone
     3. docker exec -it alpine3 sh  
        TZ='Asia/Shanghai'  
-       apk --no-cache add tzdata \
-            && ln -sf /usr/share/zoneinfo/$TZ /etc/localtime \  
-            && echo $TZ > /etc/timezone
+       apk --no-cache add tzdata  
+       ln -sf /usr/share/zoneinfo/$TZ /etc/localtime  
+       echo $TZ > /etc/timezone  
 
