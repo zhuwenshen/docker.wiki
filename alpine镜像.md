@@ -16,3 +16,6 @@
        ln -sf /usr/share/zoneinfo/$TZ /etc/localtime  
        echo $TZ > /etc/timezone  
 
+### 4. jupyter
+    docker run --name jupyter -p 6006:6006 -v /home/docketdata/jupyter/data:/app/data -e PASSWD='123'  registry.cn-hangzhou.aliyuncs.com/zhuwenshen/jupyter:1.0
+    
