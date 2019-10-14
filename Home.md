@@ -28,3 +28,5 @@ docker logs -f myoracle
 docker run --rm -d --privileged=true -e TZ="Asia/Shanghai" -p 7999:8081 --name mynexus -v /dockerdata/mynexus/nexus-data:/var/nexus-data sonatype/nexus3
 访问地址 http://ip:7999/  初始账号密码为admin/admin123
 
+# 5.shadowsocks
+    docker run -e PASSWORD=<password> -p<server-port>:8388 -p<server-port>:8388/udp -d shadowsocks/shadowsocks-libev
