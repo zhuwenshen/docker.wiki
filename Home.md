@@ -30,3 +30,6 @@ docker run --rm -d --privileged=true -e TZ="Asia/Shanghai" -p 7999:8081 --name m
 
 # 5.shadowsocks
     docker run -e PASSWORD=<password> -p<server-port>:8388 -p<server-port>:8388/udp -d shadowsocks/shadowsocks-libev
+
+# 6.xtaci/kcptun
+    docker run --name kcptun -p 29900:29900/udp -d --restart=always xtaci/kcptun server -t "服务器ip:服务器端口" -l ":29900" -key kcptun的密码 -crypt aes -datashard 10 -parityshard 3 -mtu 1350 -sndwnd 512 -rcvwnd 512 -dscp 0 -mode fast2 --nocomp false
