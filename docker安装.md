@@ -26,7 +26,7 @@
     vim /etc/systemd/system/multi-user.target.wants/docker.service
     #在ExecStart中增加 --graph=/home/docker
     #ExecStart=/usr/bin/dockerd --graph=/home/docker
-    sed -i 's/ExecStart=\/usr\/bin\/dockerd/ExecStart=\/usr\/bin\/dockerd --graph=\/home\/docker/g' /etc/systemd/system/multi-user.target.wants/docker.service
+    sed -i 's/ExecStart=\/usr\/bin\/dockerd/ExecStart=\/usr\/bin\/dockerd --graph=\/home\/docker/g' /usr/lib/systemd/system/docker.service
 
     systemctl daemon-reload
     systemctl start docker
