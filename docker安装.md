@@ -5,7 +5,7 @@
 ### 自启动
     systemctl enable docker
 
-### 配置加速
+### 配置加速和修改默认位置
     sudo mkdir -p /etc/docker
     sudo tee /etc/docker/daemon.json <<-'EOF'
     {
