@@ -9,27 +9,13 @@
     sudo mkdir -p /etc/docker
     sudo tee /etc/docker/daemon.json <<-'EOF'
     {
-      "registry-mirrors": ["https://bo8cdohs.mirror.aliyuncs.com"]
+      "registry-mirrors": ["https://bo8cdohs.mirror.aliyuncs.com"],
+      "max-concurrent-downloads": 10,
+      "data-root": "/home/docker",
     }
     EOF
     sudo systemctl daemon-reload
     sudo systemctl restart docker
-
-## 修改默认存储位置
-    mkdir -p /home/docker
-
-    #复制容器内容(复制后的部分容器不可用)
-    #cp -rvf /var/lib/docker/* /home/docker
-
-    systemctl stop docker
-
-    vim /etc/systemd/system/multi-user.target.wants/docker.service
-    #在ExecStart中增加 --graph=/home/docker
-    #ExecStart=/usr/bin/dockerd --graph=/home/docker
-    sed -i 's/ExecStart=\/usr\/bin\/dockerd/ExecStart=\/usr\/bin\/dockerd --graph=\/home\/docker/g' /usr/lib/systemd/system/docker.service
-
-    systemctl daemon-reload
-    systemctl start docker
 
     #检查
     docker info
