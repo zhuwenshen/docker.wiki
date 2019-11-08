@@ -1,6 +1,10 @@
 ### 安装
     curl -fsSL https://get.docker.com -o get-docker.sh
     sh get-docker.sh
+### centos8.0安装
+    curl https://download.docker.com/linux/centos/docker-ce.repo -o /etc/yum.repos.d/docker-ce.repo
+    dnf install -y https://download.docker.com/linux/fedora/30/x86_64/stable/Packages/containerd.io-1.2.6-3.3.fc30.x86_64.rpm
+    dnf install -y docker-ce
 
 ### 自启动
     systemctl enable docker
