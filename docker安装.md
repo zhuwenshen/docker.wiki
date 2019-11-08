@@ -11,7 +11,7 @@
     {
       "registry-mirrors": ["https://bo8cdohs.mirror.aliyuncs.com"],
       "max-concurrent-downloads": 10,
-      "data-root": "/home/docker",
+      "data-root": "/home/docker"
     }
     EOF
     sudo systemctl daemon-reload
