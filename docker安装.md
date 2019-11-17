@@ -31,4 +31,23 @@
     #然后执行
     sed -i 's/dockerd\ \-H\ fd\:\/\//dockerd/g' /lib/systemd/system/docker.service
 
+### k8s配置
+   
+   	cat > /etc/docker/daemon.json <<EOF
+	{
+	  "exec-opts": ["native.cgroupdriver=systemd"],
+	  "log-driver": "json-file",
+	  "log-opts": {
+		"max-size": "100m"
+	  },
+	  "storage-driver": "overlay2",
+	  "storage-opts": [
+		"overlay2.override_kernel_check=true"
+	  ],
+	  "registry-mirrors": ["https://bo8cdohs.mirror.aliyuncs.com"],
+	  "max-concurrent-downloads": 10,
+	  "data-root": "/home/docker"
+	}
+	EOF
+
 
