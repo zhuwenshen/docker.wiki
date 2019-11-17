@@ -23,3 +23,9 @@
 
     #检查
     docker info
+
+    #允许远程连接
+    #增加
+    "hosts":["tcp://0.0.0.0:2375","unix:///var/run/docker.sock"]
+
+
