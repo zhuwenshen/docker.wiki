@@ -28,4 +28,7 @@
     #增加
     "hosts":["tcp://0.0.0.0:2375","unix:///var/run/docker.sock"]
 
+    #然后执行
+    sed -i 's/dockerd\ \-H\ fd\:\/\//dockerd/g' /lib/systemd/system/docker.service
+
 
