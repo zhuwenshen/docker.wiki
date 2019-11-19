@@ -14,6 +14,10 @@
     sudo tee /etc/docker/daemon.json <<-'EOF'
     {
       "registry-mirrors": ["https://bo8cdohs.mirror.aliyuncs.com"],
+      "log-driver": "json-file",
+      "log-opts": {
+	 "max-size": "100m"
+      },
       "max-concurrent-downloads": 10,
       "data-root": "/home/docker"
     }
