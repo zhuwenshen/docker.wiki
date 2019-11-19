@@ -20,4 +20,7 @@
     docker run --name jupyter -p 6006:6006 \  
       -v /home/docketdata/jupyter/data:/app/data -e PASSWD='123' \  
       registry.cn-hangzhou.aliyuncs.com/zhuwenshen/jupyter:1.0
+
+### 5.更换阿里云镜像
+    sed -i 's/dl-cdn.alpinelinux.org/mirrors.aliyun.com/g' /etc/apk/repositories
     
