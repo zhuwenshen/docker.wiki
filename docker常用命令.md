@@ -6,4 +6,4 @@ docker build -t tomcat:7 .
 ENV LANG en_US.UTF-8
 
 # 3.删除已停止容器
-  sudo docker rm `docker ps -a|grep Exited|awk '{print $1}'`
+    sudo docker rm `docker ps -a|grep Exited|awk '{print $1}'`
